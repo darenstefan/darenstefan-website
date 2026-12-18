@@ -1,0 +1,8 @@
+/assets/store/covers/*
+  Cache-Control: public, max-age=2592000
+
+/assets/*.webp
+  Cache-Control: public, max-age=2592000
+
+/assets/social-card.jpg
+  Cache-Control: public, max-age=2592000
