@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/continuous-player.css">
-<link rel="stylesheet" href="../assets/site.css?v=1">
+<link rel="stylesheet" href="../assets/continuous-player.css?v=2">
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MusicRecording", "@id": "https://darenstefan.com/songs/wildflower#recording", "name": "Wildflower (His Reply)", "url": "https://darenstefan.com/songs/wildflower", "image": "https://darenstefan.com/assets/store/covers/wildflower-his-reply.jpg", "byArtist": {"@type": "MusicGroup", "@id": "https://darenstefan.com/#artist", "name": "Darenstefan", "url": "https://darenstefan.com/"}, "audio": {"@type": "AudioObject", "contentUrl": "https://downloads.darenstefan.com/downloads/Wildflower%20(His%20Reply).mp3", "encodingFormat": "audio/mpeg"}, "sameAs": ["https://open.spotify.com/track/0844qgF9TOwa9YslbqnRyr", "https://music.apple.com/us/song/wildflower-his-reply/6782507874"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://darenstefan.com/"}, {"@type": "ListItem", "position": 2, "name": "Lyrics", "item": "https://darenstefan.com/lyrics"}, {"@type": "ListItem", "position": 3, "name": "Wildflower (His Reply)", "item": "https://darenstefan.com/songs/wildflower"}]}]}</script>
 </head>
 <body>
@@ -31,16 +31,17 @@
     <nav class="nt-nav" id="nt-nav" aria-label="Main"><a href="../music.html">Music</a><a href="../lyrics.html" aria-current="page">Lyrics</a><a href="../store.html">Downloads</a><a href="../index.html#about">About</a><a href="../press.html">Press</a></nav>
   </div>
 </header>
-<main class="nt" id="content">
+<main class="nt" id="content" data-tint="wildflower">
   <div class="nt-wrap nt-song">
     <aside class="nt-song-side ds-featured">
-      <img src="../assets/store/covers/wildflower-his-reply.jpg" alt="Wildflower (His Reply) cover art" width="800" height="800" fetchpriority="high">
+      <img src="../assets/store/covers/wildflower-his-reply-800.webp" alt="Wildflower (His Reply) cover art" width="800" height="800" decoding="async" fetchpriority="high">
+      <h2 class="nt-sr">Wildflower (His Reply)</h2>
       <button class="nt-play" type="button" data-audio="song-audio" data-title="the song">
           <span class="nt-disc" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg></span>
           <span><span class="nt-play-label">Play the song</span><small>Wildflower (His Reply)</small></span>
         </button>
       <audio id="song-audio" preload="none" src="https://downloads.darenstefan.com/downloads/Wildflower%20(His%20Reply).mp3"></audio>
-      <label class="nt-sync"><input id="sync" type="checkbox" checked> Highlight lyrics as the song plays</label>
+      <label class="nt-sync"><input id="sync" type="checkbox" checked> Follow the lyrics as it plays</label>
       <div class="nt-song-links"><a href="https://open.spotify.com/track/0844qgF9TOwa9YslbqnRyr" rel="noopener" target="_blank">Spotify</a><a href="https://music.apple.com/us/song/wildflower-his-reply/6782507874" rel="noopener" target="_blank">Apple Music</a><a href="https://downloads.darenstefan.com/downloads/Wildflower%20(His%20Reply).mp3" download>Download MP3</a></div>
     </aside>
     <article>
@@ -136,8 +137,36 @@
     </nav>
   </div>
 </footer>
-<script>(()=>{const audio=document.getElementById('song-audio'),toggle=document.getElementById('sync');if(!audio||!toggle)return;const lines=[...document.querySelectorAll('.lyric-line[data-time]')];function update(){if(!toggle.checked){lines.forEach(l=>l.classList.remove('ds-active-line'));return}let active=-1;for(let i=0;i<lines.length;i++){if(Number(lines[i].dataset.time)<=audio.currentTime)active=i;else break}lines.forEach((l,i)=>l.classList.toggle('ds-active-line',i===active))}audio.addEventListener('timeupdate',update);audio.addEventListener('seeked',update);toggle.addEventListener('change',update);audio.addEventListener('ended',()=>lines.forEach(l=>l.classList.remove('ds-active-line')))})();</script>
-<script src="../assets/site.js?v=1"></script>
-<script defer src="../assets/continuous-player.js?v=6"></script>
+<script>(()=>{
+  const audio=document.getElementById('song-audio'),toggle=document.getElementById('sync'),box=document.querySelector('.lyrics-text');
+  if(!audio||!toggle||!box)return;
+  if(window.__ntLyricsOff)window.__ntLyricsOff();
+  const lines=[...box.querySelectorAll('.lyric-line[data-time]')],file=audio.getAttribute('src');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let last=-1,userScroll=0;
+  const shared=()=>{const g=document.getElementById('ds-global-audio');return g&&g.src&&decodeURI(g.src).includes(decodeURI(file))?g:null};
+  const src=()=>shared()||audio;
+  function update(){
+    if(!document.contains(box))return;
+    const a=src(),live=toggle.checked&&!a.paused;
+    box.classList.toggle('nt-live',live);
+    if(!toggle.checked){lines.forEach(l=>l.classList.remove('ds-active-line','nt-past'));last=-1;return}
+    let active=-1;for(let i=0;i<lines.length;i++){if(Number(lines[i].dataset.time)<=a.currentTime)active=i;else break}
+    lines.forEach((l,i)=>{l.classList.toggle('ds-active-line',i===active);l.classList.toggle('nt-past',i<active)});
+    if(live&&active>-1&&active!==last&&Date.now()-userScroll>3500){
+      lines[active].scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+    }
+    last=active;
+  }
+  const mark=()=>{userScroll=Date.now()};
+  const onMedia=e=>{if(e.target===audio||e.target.id==='ds-global-audio')update()};
+  ['timeupdate','play','pause','seeked','ended'].forEach(t=>document.addEventListener(t,onMedia,true));
+  ['wheel','touchmove','keydown'].forEach(t=>addEventListener(t,mark,{passive:true}));
+  toggle.addEventListener('change',update);
+  window.__ntLyricsOff=()=>{['timeupdate','play','pause','seeked','ended'].forEach(t=>document.removeEventListener(t,onMedia,true));['wheel','touchmove','keydown'].forEach(t=>removeEventListener(t,mark))};
+  update();
+})();</script>
+<script src="../assets/site.js?v=2"></script>
+<script defer src="../assets/continuous-player.js?v=7"></script>
 </body>
 </html>
