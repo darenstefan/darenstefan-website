@@ -17,7 +17,8 @@
   const playing=a=>{const g=shared(a.getAttribute('src'));return g?!g.paused:!a.paused};
   const syncAll=()=>document.querySelectorAll('.nt-play[data-audio]').forEach(b=>{
     const a=document.getElementById(b.dataset.audio), label=b.querySelector('.nt-play-label');
-    if(a&&label) label.textContent=(playing(a)?'Pause ':'Play ')+(b.dataset.title||'');
+    if(!a) return; const on=playing(a); b.classList.toggle('is-playing',on);
+    if(label) label.textContent=(on?'Pause ':'Play ')+(b.dataset.title||'');
   });
   document.querySelectorAll('.nt-play[data-audio]').forEach(b=>{
     if(b.dataset.ready) return; b.dataset.ready='1';
@@ -33,4 +34,14 @@
     ['play','pause','ended'].forEach(ev=>document.addEventListener(ev,syncAll,true));
   }
   syncAll();
+
+  // Amber fill for the played part of the player bar's progress line.
+  if(!window.__ntSeekFill){
+    window.__ntSeekFill=true;
+    document.addEventListener('timeupdate',e=>{
+      if(e.target.id!=='ds-global-audio') return;
+      const s=document.getElementById('ds-now-seek'), a=e.target;
+      if(s) s.style.setProperty('--p',(a.duration?a.currentTime/a.duration*100:0)+'%');
+    },true);
+  }
 })();

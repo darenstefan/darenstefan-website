@@ -47,6 +47,8 @@ main.nt{font-family:var(--serif)}
 .nt-play:hover{background:#F6C47C}
 .nt-play .nt-disc{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
 .nt-play .nt-disc svg{width:14px;height:14px;fill:var(--lamp)}
+.nt-play.is-playing .nt-disc svg{display:none}
+.nt-play.is-playing .nt-disc::before{content:"";width:12px;height:14px;background:linear-gradient(90deg,var(--lamp) 0 4px,transparent 4px 8px,var(--lamp) 8px 12px)}
 .nt-play small{display:block;font-weight:400;font-size:13px;opacity:.75}
 .nt-pill{display:inline-block;padding:10px 18px;border:1px solid var(--hair);border-radius:999px;text-decoration:none;font:400 15px var(--sans);color:var(--paper);background:none;cursor:pointer}
 .nt-pill:hover{border-color:var(--paper)}
@@ -100,7 +102,12 @@ main.nt{font-family:var(--serif)}
 .nt-rows{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--hair)}
 .nt-row{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--hair)}
 .nt-row img,.nt-row .nt-tile{width:88px;height:88px;display:block;object-fit:cover}
-.nt-row .nt-tile{background:var(--window);display:grid;place-items:center;font:italic 300 34px var(--serif);color:var(--rain)}
+.nt-row .nt-tile{display:block}
+/* Echoes has no cover yet: concentric rings stand in, drawn in the site's own colours */
+.nt-echo{background:
+  radial-gradient(circle at 30% 70%,var(--lamp) 0 3%,transparent 3.5%),
+  repeating-radial-gradient(circle at 30% 70%,transparent 0 9%,rgba(143,163,191,.5) 9.5% 10%,transparent 10.5% 17%),
+  var(--window)}
 .nt-row h3{margin:0;font-weight:400;font-size:clamp(21px,2vw,26px);line-height:1.2}
 .nt-row h3 a{text-decoration:none}
 .nt-row h3 a:hover{text-decoration:underline;text-decoration-color:var(--rain);text-underline-offset:6px}
@@ -165,6 +172,21 @@ main.nt{font-family:var(--serif)}
 .nt-next span{display:block;font-size:14px;color:var(--rain);margin-bottom:6px}
 .nt-next a{text-decoration:none;font:400 24px var(--serif)}
 .nt-next a:hover{text-decoration:underline;text-decoration-color:var(--rain);text-underline-offset:6px}
+
+/* Song pages take their colour from the cover art */
+body:has(main.nt[data-tint="laing"]){--midnight:#15110F;--window:#221B17;--rain:#A8998C;--hair:rgba(168,153,140,.22);--light:#F0B35E;background:#15110F}
+body:has(main.nt[data-tint="wildflower"]){--midnight:#170F09;--window:#271B12;--rain:#B39C86;--hair:rgba(179,156,134,.22);--light:#F2C08E;background:#170F09}
+body:has(main.nt[data-tint="glass"]){--midnight:#0E171E;--window:#18252E;--rain:#8FA6B4;--hair:rgba(143,166,180,.22);--light:#D6E7F2;background:#0E171E}
+body:has(main.nt[data-tint="everybody"]){--midnight:#10181D;--window:#1B262D;--rain:#96A9B3;--hair:rgba(150,169,179,.22);--light:#DCE6EA;background:#10181D}
+main.nt[data-tint]{background:radial-gradient(70% 55% at 18% 0%,color-mix(in srgb,var(--light) 9%,transparent),transparent 70%)}
+main.nt[data-tint] .lyrics-text .ds-active-line{color:var(--light,var(--lamp))}
+
+/* Live lyrics: while the song plays, the sung line comes forward and the rest fall back */
+.lyrics-text .lyric-line{max-width:calc(100% / 1.12);transform-origin:0 50%;transition:color .3s ease,opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.lyrics-text.nt-live .lyric-line,.lyrics-text.nt-live .section-tag{opacity:.32}
+.lyrics-text.nt-live .lyric-line.nt-past{opacity:.5}
+.lyrics-text.nt-live .lyric-line.ds-active-line{opacity:1;transform:scale(1.12)}
+.lyrics-text.nt-live .lyric-line:hover{opacity:.85}
 
 /* Downloads */
 .nt-tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
@@ -242,4 +264,5 @@ footer.nt nav{display:flex;gap:22px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){
   .nt-typing i{animation:none;opacity:.7}
   .nt-single img,.lyrics-text .lyric-line{transition:none}
+  .lyrics-text.nt-live .lyric-line.ds-active-line{transform:none}
 }
