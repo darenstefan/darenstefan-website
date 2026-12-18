@@ -1,459 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Press Kit | DARENSTEFAN</title>
-  <meta name="description" content="Official Darenstefan press kit: short and long bios, discography, streaming links and contact for media, playlist curators and booking. Based in Dubai.">
-  <meta property="og:title" content="DARENSTEFAN — Press Kit" />
-  <meta property="og:description" content="Darenstefan press kit: bios, discography, streaming links and contact.">
-  <meta property="og:type" content="website" />
-  <link rel="canonical" href="https://darenstefan.com/press" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --black:    #0a0a0c;
-      --surface:  #12121a;
-      --overlay:  #1c1c26;
-      --border:   rgba(200, 169, 126, 0.15);
-      --gold:     #c8a97e;
-      --gold-dim: rgba(200, 169, 126, 0.4);
-      --parchment:#f0e6d3;
-      --muted:    rgba(240, 230, 211, 0.45);
-      --dim:      rgba(240, 230, 211, 0.22);
-      --display:  'Cormorant Garamond', Georgia, serif;
-      --body:     'Inter', system-ui, sans-serif;
-    }
-    html { scroll-behavior: smooth; }
-    body { background: var(--black); color: var(--parchment); font-family: var(--body); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
-
-    /* NAV */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; background: linear-gradient(to bottom, rgba(10,10,12,0.95) 0%, transparent 100%); transition: background 0.4s; }
-    nav.scrolled { background: rgba(10,10,12,0.97); border-bottom: 1px solid var(--border); }
-    .nav-logo { font-family: var(--display); font-size: 1.1rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--parchment); text-decoration: none; }
-    .nav-links { display: flex; gap: 36px; list-style: none; }
-    .nav-links a { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
-    .nav-hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-    .nav-hamburger span { display: block; width: 24px; height: 1px; background: var(--parchment); transition: all 0.3s; }
-
-    /* HERO */
-    #press-hero { position: relative; min-height: 52vh; display: flex; align-items: flex-end; padding-bottom: 80px; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 30% 50%, rgba(44,32,48,0.55) 0%, transparent 70%), #0a0a0c; }
-    .hero-grain { position: absolute; inset: 0; opacity: 0.035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 256px; }
-    .hero-content { position: relative; max-width: 1100px; margin: 0 auto; padding: 0 48px; }
-    .hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; opacity: 0; animation: fadeUp 1s ease 0.3s forwards; }
-    .hero-title { font-family: var(--display); font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 300; line-height: 1.0; color: var(--parchment); opacity: 0; animation: fadeUp 1s ease 0.6s forwards; }
-    .hero-subtitle { font-family: var(--display); font-style: italic; font-size: clamp(1rem, 2vw, 1.3rem); color: var(--muted); margin-top: 16px; opacity: 0; animation: fadeUp 1s ease 0.9s forwards; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; opacity: 0; animation: fadeUp 1s ease 1.2s forwards; }
-    .btn-gold { display: inline-block; padding: 12px 28px; border: 1px solid var(--gold); color: var(--gold); font-family: var(--body); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; cursor: pointer; background: none; transition: background 0.25s, color 0.25s; }
-    .btn-gold:hover { background: var(--gold); color: var(--black); }
-    .btn-ghost { display: inline-block; padding: 12px 28px; border: 1px solid var(--border); color: var(--muted); font-family: var(--body); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; transition: border-color 0.25s, color 0.25s; }
-    .btn-ghost:hover { border-color: var(--gold-dim); color: var(--parchment); }
-
-    /* SHARED */
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
-    section { padding: 80px 0; }
-    .section-label { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-    .section-title { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 300; line-height: 1.1; color: var(--parchment); margin-bottom: 40px; }
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .divider { height: 1px; background: var(--border); margin: 0; }
-
-    /* QUICK FACTS */
-    #quick-facts { background: var(--surface); }
-    .facts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px; }
-    .fact-item { background: var(--overlay); padding: 28px 24px; border-left: 1px solid var(--border); transition: border-color 0.2s; }
-    .fact-item:hover { border-color: var(--gold-dim); }
-    .fact-key { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
-    .fact-val { font-family: var(--display); font-size: 1.1rem; font-weight: 300; color: var(--parchment); line-height: 1.4; }
-
-    /* BIOS */
-    #bios { background: var(--black); }
-    .bio-tabs { display: flex; gap: 0; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
-    .bio-tab { padding: 12px 24px; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.2s, border-color 0.2s; background: none; border-top: none; border-left: none; border-right: none; font-family: var(--body); }
-    .bio-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
-    .bio-panel { display: none; }
-    .bio-panel.active { display: block; }
-    .bio-text { font-family: var(--display); font-size: 1.05rem; font-weight: 300; color: var(--muted); line-height: 1.95; max-width: 740px; }
-    .bio-text p { margin-bottom: 20px; }
-    .bio-text p:last-child { margin-bottom: 0; }
-    .bio-text em { font-style: italic; color: var(--parchment); }
-    .copy-btn { display: inline-block; margin-top: 28px; padding: 10px 22px; border: 1px solid var(--border); color: var(--dim); font-family: var(--body); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; background: none; transition: border-color 0.2s, color 0.2s; }
-    .copy-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
-
-    /* STREAMING LINKS */
-    #streaming { background: var(--surface); }
-    .streaming-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px; }
-    .stream-item { background: var(--overlay); padding: 24px 28px; border-left: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
-    .stream-item:hover { border-color: var(--gold-dim); background: rgba(200,169,126,0.04); }
-    .stream-name { font-family: var(--display); font-size: 1.05rem; color: var(--parchment); }
-    .stream-type { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-top: 2px; }
-    .stream-arrow { color: var(--gold-dim); font-size: 1rem; transition: color 0.2s; }
-    .stream-item:hover .stream-arrow { color: var(--gold); }
-
-    /* LATEST RELEASE */
-    #latest { background: var(--black); }
-    .latest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-    .latest-info .release-tag { display: inline-block; padding: 4px 12px; border: 1px solid var(--gold-dim); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-    .latest-info h3 { font-family: var(--display); font-size: 2rem; font-weight: 300; color: var(--parchment); margin-bottom: 8px; }
-    .latest-info .release-sub { font-family: var(--display); font-style: italic; color: var(--muted); margin-bottom: 24px; }
-    .latest-info p { font-size: 0.88rem; color: var(--muted); line-height: 1.85; margin-bottom: 16px; }
-    .release-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-    .latest-embed iframe { display: block; width: 100%; border: none; }
-
-    /* CONTACT */
-    #press-contact { background: var(--surface); }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .contact-info h3 { font-family: var(--display); font-size: 1.6rem; font-weight: 300; color: var(--parchment); margin-bottom: 16px; }
-    .contact-info p { font-size: 0.88rem; color: var(--muted); line-height: 1.85; margin-bottom: 28px; }
-    .contact-links { display: flex; flex-direction: column; gap: 12px; }
-    .contact-links a { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-decoration: none; transition: opacity 0.2s; }
-    .contact-links a:hover { opacity: 0.7; }
-    .press-form { display: flex; flex-direction: column; gap: 14px; }
-    .form-field { display: flex; flex-direction: column; gap: 6px; }
-    .form-field label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); }
-    .form-field input, .form-field select, .form-field textarea { padding: 12px 16px; background: var(--overlay); border: 1px solid var(--border); color: var(--parchment); font-family: var(--body); font-size: 0.85rem; outline: none; resize: none; transition: border-color 0.2s; appearance: none; }
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold-dim); }
-    .form-field input::placeholder, .form-field textarea::placeholder { color: var(--dim); }
-    .form-field select option { background: var(--surface); }
-    .press-submit { padding: 14px 32px; background: none; border: 1px solid var(--gold); color: var(--gold); font-family: var(--body); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; align-self: flex-start; transition: background 0.25s, color 0.25s; }
-    .press-submit:hover { background: var(--gold); color: var(--black); }
-    .press-submit:disabled { opacity: 0.5; cursor: default; }
-
-    /* FOOTER */
-    footer { background: var(--black); border-top: 1px solid var(--border); padding: 48px 0; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
-    .footer-logo { font-family: var(--display); font-size: 1rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--parchment); text-decoration: none; }
-    .footer-socials { display: flex; gap: 24px; }
-    .footer-socials a { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); text-decoration: none; transition: color 0.2s; }
-    .footer-socials a:hover { color: var(--gold); }
-    .footer-copy { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--dim); width: 100%; text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
-
-    @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
-
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
-      .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: rgba(10,10,12,0.98); align-items: center; justify-content: center; gap: 32px; z-index: 99; }
-      .nav-links.open a { font-size: 1.2rem; }
-      .nav-hamburger { display: flex; z-index: 101; position: relative; }
-      .container { padding: 0 24px; }
-      .hero-content { padding: 0 24px; }
-      .latest-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
-      .facts-grid { grid-template-columns: 1fr 1fr; }
-      section { padding: 60px 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
-  </style>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/design-system.css"><meta name="theme-color" content="#090909"><meta property="og:image" content="https://darenstefan.com/assets/social-card.jpg"><link rel="stylesheet" href="assets/shared-nav.css"><style id="ds-press-refresh">#press-hero{background:radial-gradient(ellipse at 75% 30%,#252525 0,transparent 55%),#090909!important;min-height:540px}#press-hero .hero-bg{background:none!important;opacity:0!important}#press-hero .hero-grain{opacity:.1!important}#press-hero .hero-title{color:#fff!important}#press-hero .hero-subtitle{color:#c6c6c6!important}.ds-press-symbol{display:block;width:clamp(125px,20vw,235px);height:auto;margin:0 0 24px}#press-hero .btn-gold{background:#fff!important;color:#080808!important;border-color:#fff!important}#press-hero .btn-ghost{border-color:#888!important;color:#fff!important}.ds-site-header .ds-brand:before{content:"";width:36px;height:24px;display:inline-block;background:url("assets/darenstefan-symbol.svg") center/contain no-repeat;margin-right:11px;flex-shrink:0}@media(max-width:650px){#press-hero{min-height:470px}.ds-press-symbol{width:135px}}</style><link rel="stylesheet" href="assets/atmosphere.css"><link rel="stylesheet" href="assets/continuous-player.css"><link rel="stylesheet" href="assets/v2-editorial.css"><meta property="og:url" content="https://darenstefan.com/press">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press Kit — Darenstefan</title>
+<meta name="description" content="Official Darenstefan press kit: short and long bios, discography, streaming links and contact for media, playlist curators and booking. Based in Dubai.">
+<link rel="canonical" href="https://darenstefan.com/press">
+<meta name="theme-color" content="#16233A">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Darenstefan">
+<meta property="og:url" content="https://darenstefan.com/press">
+<meta property="og:title" content="Press Kit — Darenstefan">
+<meta property="og:description" content="Official Darenstefan press kit: short and long bios, discography, streaming links and contact for media, playlist curators and booking. Based in Dubai.">
+<meta property="og:image" content="https://darenstefan.com/assets/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://darenstefan.com/press", "mainEntity": {"@type": "MusicGroup", "@id": "https://darenstefan.com/#artist", "name": "Darenstefan", "url": "https://darenstefan.com/"}}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/continuous-player.css">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://darenstefan.com/press", "mainEntity": {"@type": "MusicGroup", "@id": "https://darenstefan.com/#artist", "name": "Darenstefan", "url": "https://darenstefan.com/", "email": "hello@darenstefan.com", "foundingLocation": {"@type": "Place", "name": "Dubai, United Arab Emirates"}}}</script>
 </head>
-<body><div class="ds-disclosure" style="position:absolute;top:85px;left:5%;z-index:2">Official press kit</div><a class="ds-skip" href="#press-hero">Skip to content</a>
-
-  <!-- NAV -->
-  <header class="ds-site-header"><nav id="nav" class="ds-site-nav nav" aria-label="Main navigation"><a class="ds-brand brand" href="index.html"><span>DS</span>DARENSTEFAN</a><button id="hamburger" class="ds-menu nav-hamburger" type="button" aria-label="Toggle navigation" aria-controls="nav-links" aria-expanded="false">Menu</button><div class="ds-links nav-links" id="nav-links"><a href="index.html">Home</a><a href="music.html">Music</a><a href="store.html">Store</a><a href="lyrics.html">Lyrics</a><a href="index.html#artist">The Artist</a><a href="index.html#visuals">Visuals</a><a href="press.html" aria-current="page">Press</a><a href="index.html#connect">Connect</a></div></nav></header>
-
-  <!-- HERO -->
-  <section id="press-hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grain"></div>
-    <div class="hero-content"><img class="ds-press-symbol" src="assets/darenstefan-symbol.svg" alt="Darenstefan official soundwave symbol">
-      <p class="hero-eyebrow">Official Press Kit · DARENSTEFAN</p>
-      <h1 class="hero-title">For Media &<br>Industry</h1>
-      <p class="hero-subtitle">Everything you need — bios, links, and contact.</p>
-      <div class="hero-actions">
-        <a href="#press-contact" class="btn-gold">Get in Touch</a>
-        <a href="index.html" class="btn-ghost">← Back to Site</a>
+<body>
+<header class="nt nt-inner">
+  <a class="nt-skip" href="#content">Skip to content</a>
+  <div class="nt-wrap">
+    <a class="nt-brand" href="index.html" aria-label="Darenstefan home">Darenstefan</a>
+    <button class="nt-menu" type="button" aria-expanded="false" aria-controls="nt-nav">Menu</button>
+    <nav class="nt-nav" id="nt-nav" aria-label="Main"><a href="music.html">Music</a><a href="lyrics.html">Lyrics</a><a href="store.html">Downloads</a><a href="index.html#about">About</a><a href="press.html" aria-current="page">Press</a></nav>
+  </div>
+</header>
+<main class="nt" id="content">
+  <div class="nt-wrap nt-pagehead">
+    <h1>Press kit</h1>
+    <p>Bios, links and contact for press, playlist curators, podcasts and booking.</p>
+    <p style="margin-top:28px"><a class="nt-textlink" href="#contact">Get in touch</a></p>
+  </div>
+  <section class="nt-section" aria-labelledby="nt-glance">
+    <div class="nt-wrap"><h2 id="nt-glance">At a glance</h2><dl class="nt-facts"><div><dt>Artist</dt><dd>Darenstefan</dd></div><div><dt>Based in</dt><dd>Dubai, United Arab Emirates</dd></div><div><dt>Sound</dt><dd>Cinematic indie, genre-fluid</dd></div><div><dt>Latest project</dt><dd>LAING, Act One</dd></div><div><dt>Latest single</dt><dd>Wildflower (His Reply)</dd></div><div><dt>Distribution</dt><dd>DistroKid</dd></div></dl></div>
+  </section>
+  <section class="nt-section" aria-labelledby="nt-bios">
+    <div class="nt-wrap"><h2 id="nt-bios">Bios</h2><div class="nt-bio" id="bio-short"><h3>Short bio<small>About 50 words</small></h3><div><div class="nt-body"><p>Darenstefan makes cinematic indie music about digital intimacy, long-distance connection and the feelings people carry but can&#x27;t quite name. His debut project, LAING Act One, is out now on all major streaming platforms.</p></div><button class="nt-pill" type="button" data-copy="short">Copy short bio</button></div></div><div class="nt-bio" id="bio-medium"><h3>Medium bio<small>About 100 words</small></h3><div><div class="nt-body"><p>Darenstefan is a cinematic indie artist based in Dubai, putting words to feelings people can&#x27;t explain. His songs live between emotional introspection and digital connection: love lived through screens, across time zones, in messages typed and deleted.</p><p>LAING Act One explores digital intimacy and long-distance love across five songs, including Typing…, Your Morning Is My Insomnia and Temporary Heaven. It is available on Spotify, Apple Music and all major platforms.</p></div><button class="nt-pill" type="button" data-copy="medium">Copy medium bio</button></div></div><div class="nt-bio" id="bio-full"><h3>Full bio<small>About 200 words</small></h3><div><div class="nt-body"><p>Darenstefan makes music that is cinematic and introspective, built for the 3am moments, the time-zone gaps, and the version of yourself that only exists in the reflection of a screen.</p><p>LAING Act One is a five-song cinematic indie release about digital intimacy, long-distance love, and what it means to communicate across screens and time zones. Act One spans Typing…, Your Morning Is My Insomnia, Stay Strange, Love in Translation and Temporary Heaven, and is available on Spotify, Apple Music and all major platforms via DistroKid.</p><p>Alongside LAING, Daren has released the singles Wildflower (His Reply), Me in the Glass, Everybody Remembers Me Differently and Unshaken, and the instrumental EP Hollow Hours. He also runs a lo-fi channel, Sehnsucht, as a fully separate creative identity.</p><p>Writing with instinct and releasing with intention, Darenstefan is building a body of work that treats music not as content, but as correspondence.</p></div><button class="nt-pill" type="button" data-copy="full">Copy full bio</button></div></div></div>
+  </section>
+  <section class="nt-section" aria-labelledby="nt-latest">
+    <div class="nt-wrap nt-ep-grid">
+      <div>
+        <h2 id="nt-latest">Latest single: Wildflower (His Reply)</h2>
+        <p class="nt-body nt-muted" style="margin-top:22px">A male-perspective response to Billie Eilish's "WILDFLOWER". Where the original speaks to the feeling of being replaced, this reply speaks to the weight of being the one who came after, and what that does to a person who genuinely cares.</p>
+        <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 26px"><a class="nt-textlink" href="https://open.spotify.com/track/0844qgF9TOwa9YslbqnRyr" rel="noopener" target="_blank">Stream on Spotify</a><a class="nt-textlink" href="songs/wildflower.html">Read the lyrics</a></p>
       </div>
+      <img src="assets/store/covers/wildflower-his-reply.jpg" alt="Wildflower (His Reply) cover" width="800" height="800" loading="lazy" decoding="async">
     </div>
   </section>
-
-  <!-- QUICK FACTS -->
-  <section id="quick-facts">
-    <div class="container">
-      <p class="section-label reveal">At a Glance</p>
-      <div class="facts-grid reveal">
-        <div class="fact-item">
-          <p class="fact-key">Artist Name</p>
-          <p class="fact-val">DARENSTEFAN</p>
-        </div>
-        <div class="fact-item">
-          <p class="fact-key">Based In</p>
-          <p class="fact-val">Dubai, UAE</p>
-        </div>
-        <div class="fact-item">
-          <p class="fact-key">Genre</p>
-          <p class="fact-val">Genre-fluid / Music without boundaries</p>
-        </div>
-        <div class="fact-item">
-          <p class="fact-key">Production Style</p>
-          <p class="fact-val">AI-Assisted</p>
-        </div>
-        <div class="fact-item">
-          <p class="fact-key">Distribution</p>
-          <p class="fact-val">DistroKid</p>
-        </div>
-        <div class="fact-item">
-          <p class="fact-key">Latest Project</p>
-          <p class="fact-val">LAING — Act One</p>
-        </div>
-        <div class="fact-item">
-          <p class="fact-key">Explore</p><p class="fact-val"><a href="music.html">Full discography</a></p>
-        </div>
-        <div class="fact-item">
-          <p class="fact-key">Website</p>
-          <p class="fact-val">darenstefan.com</p>
-        </div>
+  <section class="nt-section" aria-labelledby="nt-where">
+    <div class="nt-wrap"><h2 id="nt-where">Where to listen</h2><ul class="nt-rows"><li class="nt-row" style="grid-template-columns:minmax(0,1fr) auto"><div><h3><a href="https://open.spotify.com/artist/7g6M4mNMsS52j5HlRP9Spy" rel="noopener" target="_blank">Spotify</a></h3><span class="meta">LAING Act One and every single</span></div></li><li class="nt-row" style="grid-template-columns:minmax(0,1fr) auto"><div><h3><a href="https://music.apple.com/artist/1895715791" rel="noopener" target="_blank">Apple Music</a></h3><span class="meta">All releases</span></div></li><li class="nt-row" style="grid-template-columns:minmax(0,1fr) auto"><div><h3><a href="https://soundcloud.com/darenstefan" rel="noopener" target="_blank">SoundCloud</a></h3><span class="meta">Hollow Hours and singles</span></div></li><li class="nt-row" style="grid-template-columns:minmax(0,1fr) auto"><div><h3><a href="https://youtube.com/@darenstefan1" rel="noopener" target="_blank">YouTube</a></h3><span class="meta">Channel ID UCx5O-O2Sg05vh7at4CLbamA</span></div></li><li class="nt-row" style="grid-template-columns:minmax(0,1fr) auto"><div><h3><a href="https://www.instagram.com/darenstefanofficial/" rel="noopener" target="_blank">Instagram</a></h3><span class="meta">@darenstefanofficial</span></div></li><li class="nt-row" style="grid-template-columns:minmax(0,1fr) auto"><div><h3><a href="https://www.tiktok.com/@darenstefan1" rel="noopener" target="_blank">TikTok</a></h3><span class="meta">@darenstefan1</span></div></li></ul></div>
+  </section>
+  <section class="nt-section" id="contact" aria-labelledby="nt-contact">
+    <div class="nt-wrap nt-contact">
+      <div>
+        <h2 id="nt-contact">Contact</h2>
+        <p class="nt-body nt-muted" style="margin-top:22px">Bloggers, playlist curators, podcast hosts, sync supervisors and booking agents are all welcome. Every message gets a personal reply, usually within 48 hours. Mention a deadline if you have one.</p>
+        <p style="margin-top:22px"><a class="nt-textlink" href="mailto:hello@darenstefan.com">hello@darenstefan.com</a></p>
       </div>
+      <form class="nt-form" id="nt-press-form" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>What it's about<select name="type"><option value="">Choose one</option><option>Press or review</option><option>Playlist consideration</option><option>Podcast or interview</option><option>Sync and licensing</option><option>Brand collaboration</option><option>Booking or performance</option><option>General enquiry</option></select></label>
+        <label>Publication or platform<input name="outlet" placeholder="Optional"></label>
+        <label class="full">Message<textarea name="message" required></textarea></label>
+        <button class="nt-play" type="submit" style="padding:14px 26px">Send message</button>
+        <p class="nt-form-status" id="nt-form-status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
-
-  <div class="divider"></div>
-
-  <!-- BIOS -->
-  <section id="bios">
-    <div class="container">
-      <p class="section-label reveal">Artist Biography</p>
-      <h2 class="section-title reveal">In His Own Words</h2>
-
-      <div class="bio-tabs reveal">
-        <button class="bio-tab active" onclick="switchBio('short')">Short Bio</button>
-        <button class="bio-tab" onclick="switchBio('medium')">Medium Bio</button>
-        <button class="bio-tab" onclick="switchBio('long')">Full Bio</button>
-      </div>
-
-      <!-- SHORT BIO -->
-      <div class="bio-panel active" id="bio-short">
-        <div class="bio-text">
-          <p>DARENSTEFAN is a HUMAN-LED · AI-POWERED MUSIC ARTIST creating cinematic indie music and storytelling. His music explores digital intimacy, long-distance connection, and the feelings people carry but can't quite name. His debut trilogy <em>LAING</em> is available on all major streaming platforms.</p>
-        </div>
-        <button class="copy-btn" onclick="copyBio('short')">Copy Short Bio</button>
-      </div>
-
-      <!-- MEDIUM BIO -->
-      <div class="bio-panel" id="bio-medium">
-        <div class="bio-text">
-          <p>DARENSTEFAN is a HUMAN-LED · AI-POWERED MUSIC ARTIST and cinematic storytelling project, making cinematic indie music that puts words to feelings people can't explain. His work sits at the intersection of emotional introspection, digital connection, and AI-assisted production.</p>
-          <p>The released <em>LAING — Act One</em> songs are part of his wider discography, exploring digital intimacy, long-distance love, and the emotional lives built through screens. Act One — five tracks including <em>Typing…</em>, <em>Your Morning Is My Insomnia</em>, and <em>Temporary Heaven</em> — is available on Spotify and all major platforms. The released songs are preserved in the artist’s discography.</p>
-        </div>
-        <button class="copy-btn" onclick="copyBio('medium')">Copy Medium Bio</button>
-      </div>
-
-      <!-- LONG BIO -->
-      <div class="bio-panel" id="bio-long">
-        <div class="bio-text">
-          <p>DARENSTEFAN is a HUMAN-LED · AI-POWERED MUSIC ARTIST and digital storytelling project. His music is cinematic and introspective — built for the 3am moments, the timezone gaps, the version of yourself that only exists in the reflection of a screen.</p>
-          <p>The released <em>LAING — Act One</em> project is a five-track cinematic indie release. The project explores digital intimacy, long-distance love, and what it means to communicate across screens and time zones. Act One — <em>Digital Intimacy</em> — spans five tracks: <em>Typing…</em>, <em>Your Morning Is My Insomnia</em>, <em>Stay Strange</em>, <em>Love in Translation</em>, and <em>Temporary Heaven</em>. It is available on Spotify, Apple Music, and all major platforms via DistroKid.</p>
-          <p>The released songs are preserved in the artist’s discography. The focus now is on the released music and the artist's evolving catalogue.</p>
-          <p>Alongside LAING, Daren has released the standalone singles <em>Everybody Remembers Me Differently</em> and <em>Me in the Glass</em>, as well as the EP <em>Hollow Hours</em> — all available on SoundCloud. He also runs a secondary lofi channel, Sehnsucht, as a fully separate creative identity.</p>
-          <p>Writing with instinct, producing with AI, releasing with intention — DARENSTEFAN is building a body of work that treats music not as content, but as correspondence.</p>
-        </div>
-        <button class="copy-btn" onclick="copyBio('long')">Copy Full Bio</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- LATEST RELEASE -->
-  <section id="latest">
-    <div class="container">
-      <p class="section-label reveal">Latest Release</p>
-      <div class="latest-grid reveal">
-        <div class="latest-info">
-          <span class="release-tag">Single · 2026</span>
-          <h3>Wildflower (His Reply)</h3>
-          <p class="release-sub">A male-perspective response to Billie Eilish's "WILDFLOWER"</p>
-          <p>A cinematic response track that approaches the same emotional territory from a different vantage point. Where the original speaks to the feeling of being replaced, this reply speaks to the weight of being the one who came after — and what that does to a person who genuinely cares.</p>
-          <p>Available on Spotify, Apple Music, and all major streaming platforms via DistroKid.</p>
-          <div class="release-links">
-            <a href="https://open.spotify.com/artist/7g6M4mNMsS52j5HlRP9Spy" target="_blank" rel="noopener" class="btn-gold">Stream on Spotify</a>
-            <a href="music.html#catalogue" class="btn-ghost">View LAING Trilogy →</a>
-          </div>
-        </div>
-        <div class="latest-embed">
-          <p style="font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;">Stream Now</p>
-          <iframe src="https://open.spotify.com/embed/track/0844qgF9TOwa9YslbqnRyr?utm_source=generator&theme=0" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="width:100%;border:none;"></iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- STREAMING LINKS -->
-  <section id="streaming">
-    <div class="container">
-      <p class="section-label reveal">Where to Listen</p>
-      <h2 class="section-title reveal">Streaming & Social</h2>
-      <div class="streaming-grid reveal">
-        <a href="https://open.spotify.com/artist/7g6M4mNMsS52j5HlRP9Spy" target="_blank" rel="noopener" class="stream-item">
-          <div><p class="stream-name">Spotify</p><p class="stream-type">LAING Act One · All Singles</p></div>
-          <span class="stream-arrow">→</span>
-        </a>
-        <a href="https://music.apple.com/artist/1895715791" target="_blank" rel="noopener" class="stream-item">
-          <div><p class="stream-name">Apple Music</p><p class="stream-type">All Releases</p></div>
-          <span class="stream-arrow">→</span>
-        </a>
-        <a href="https://soundcloud.com/darenstefan" target="_blank" rel="noopener" class="stream-item">
-          <div><p class="stream-name">SoundCloud</p><p class="stream-type">Hollow Hours EP · Singles</p></div>
-          <span class="stream-arrow">→</span>
-        </a>
-        <a href="https://youtube.com/@darenstefan1" target="_blank" rel="noopener" class="stream-item">
-          <div><p class="stream-name">YouTube</p><p class="stream-type">Videos · Channel ID: UCx5O-O2Sg05vh7at4CLbamA</p></div>
-          <span class="stream-arrow">→</span>
-        </a>
-        <a href="https://www.instagram.com/darenstefanofficial" target="_blank" rel="noopener" class="stream-item">
-          <div><p class="stream-name">Instagram</p><p class="stream-type">@darenstefanofficial</p></div>
-          <span class="stream-arrow">→</span>
-        </a>
-        <a href="https://www.tiktok.com/@darenstefan1" target="_blank" rel="noopener" class="stream-item">
-          <div><p class="stream-name">TikTok</p><p class="stream-type">@darenstefan1</p></div>
-          <span class="stream-arrow">→</span>
-        </a>
-        <a href="https://darenstefan.com" target="_blank" rel="noopener" class="stream-item">
-          <div><p class="stream-name">Official Site</p><p class="stream-type">darenstefan.com</p></div>
-          <span class="stream-arrow">→</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- PRESS CONTACT -->
-  <section id="press-contact">
-    <div class="container">
-      <p class="section-label reveal">Get in Touch</p>
-      <h2 class="section-title reveal">Press & Booking</h2>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <h3>Let's talk.</h3>
-          <p>Whether you're a music blogger, playlist curator, podcast host, sync supervisor, or booking agent — reach out directly. All enquiries are welcome and will be responded to personally.</p>
-          <div class="contact-links">
-            <a href="mailto:hello@darenstefan.com">hello@darenstefan.com</a>
-            <a href="https://www.instagram.com/darenstefanofficial" target="_blank" rel="noopener">@darenstefanofficial on Instagram</a>
-            <a href="https://www.tiktok.com/@darenstefan1" target="_blank" rel="noopener">@darenstefan1 on TikTok</a>
-          </div>
-          <div style="margin-top:36px;padding:24px;background:var(--overlay);border-left:2px solid var(--gold-dim);">
-            <p style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;">Response Time</p>
-            <p style="font-family:var(--display);font-size:1rem;color:var(--muted);">Usually within 48 hours. For urgent press deadlines, mention it in your message.</p>
-          </div>
-        </div>
-        <div class="press-form reveal">
-          <div class="form-field">
-            <label for="p-name">Name / Publication</label>
-            <input type="text" id="p-name" placeholder="Your name or outlet" />
-          </div>
-          <div class="form-field">
-            <label for="p-email">Email</label>
-            <input type="email" id="p-email" placeholder="your@email.com" />
-          </div>
-          <div class="form-field">
-            <label for="p-type">Enquiry Type</label>
-            <select id="p-type">
-              <option value="">Select one</option>
-              <option>Press / Review</option>
-              <option>Playlist consideration</option>
-              <option>Podcast / Interview</option>
-              <option>Sync & Licensing</option>
-              <option>Brand collaboration</option>
-              <option>Booking / Performance</option>
-              <option>General enquiry</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="p-outlet">Publication / Platform (if applicable)</label>
-            <input type="text" id="p-outlet" placeholder="e.g. Spotify Editorial, NME, BBC Introducing" />
-          </div>
-          <div class="form-field">
-            <label for="p-message">Message</label>
-            <textarea id="p-message" rows="5" placeholder="Tell us what you're working on and how we can help..."></textarea>
-          </div>
-          <button class="press-submit" id="press-btn" onclick="handlePressSubmit()">Send Enquiry</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer><div class="container"><div class="footer-inner"><a href="index.html" class="footer-logo">DARENSTEFAN</a><div class="footer-socials"><a href="https://open.spotify.com/artist/7g6M4mNMsS52j5HlRP9Spy" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://soundcloud.com/darenstefan" target="_blank" rel="noopener noreferrer">SoundCloud</a><a href="https://youtube.com/@darenstefan1" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/darenstefanofficial/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@darenstefan1" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.facebook.com/darenstefanofficial" target="_blank" rel="noopener noreferrer">Facebook</a></div></div><p class="footer-copy">© <span class="ds-year">2026</span> DARENSTEFAN · THE VOICE BETWEEN MOMENTS · <a href="privacy_1.html">Privacy</a> · <a href="mailto:hello@darenstefan.com">Contact</a></p></div></footer>
-
-  <script>
-    // Nav scroll
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
-
-    // Hamburger
-    const hamburger = document.getElementById('hamburger');
-    const navLinks  = document.getElementById('nav-links');
-    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => { a.addEventListener('click', () => navLinks.classList.remove('open')); });
-
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-    }, { threshold: 0.1 });
-    reveals.forEach(el => observer.observe(el));
-
-    // Bio tabs
-    function switchBio(type) {
-      document.querySelectorAll('.bio-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.bio-panel').forEach(p => p.classList.remove('active'));
-      document.querySelector(`[onclick="switchBio('${type}')"]`).classList.add('active');
-      document.getElementById('bio-' + type).classList.add('active');
-    }
-
-    // Copy bio to clipboard
-    const bioTexts = {
-      short: "DARENSTEFAN is a HUMAN-LED · AI-POWERED MUSIC ARTIST creating cinematic indie music and storytelling. His music explores digital intimacy, long-distance connection, and the feelings people carry but can't quite name. His released LAING Act One songs form part of the artist’s discography.",
-      medium: "DARENSTEFAN is a HUMAN-LED · AI-POWERED MUSIC ARTIST and cinematic storytelling project, making cinematic indie music that puts words to feelings people can't explain. His work sits at the intersection of emotional introspection, digital connection, and AI-assisted production.\n\nHis LAING Act One project features five released songs, exploring digital intimacy, long-distance love, and the emotional lives built through screens. Act One — five tracks including Typing…, Your Morning Is My Insomnia, and Temporary Heaven — is available on Spotify and all major platforms. Its released songs are part of the wider Darenstefan discography.",
-      long: "DARENSTEFAN is a HUMAN-LED · AI-POWERED MUSIC ARTIST and digital storytelling project. His music is cinematic and introspective — built for the 3am moments, the timezone gaps, the version of yourself that only exists in the reflection of a screen.\n\nHis LAING Act One project is a five-song cinematic indie release. The project explores digital intimacy, long-distance love, and what it means to communicate across screens and time zones. Act One — Digital Intimacy — spans five tracks: Typing…, Your Morning Is My Insomnia, Stay Strange, Love in Translation, and Temporary Heaven. It is available on Spotify, Apple Music, and all major platforms via DistroKid.\n\nIts released songs are part of the wider Darenstefan discography. The focus now is on the released music and the artist's evolving catalogue.\n\nAlongside LAING, Daren has released the standalone singles Everybody Remembers Me Differently and Me in the Glass, as well as the EP Hollow Hours. Writing with instinct, producing with AI, releasing with intention — DARENSTEFAN is building a body of work that treats music not as content, but as correspondence."
-    };
-
-    function copyBio(type) {
-      navigator.clipboard.writeText(bioTexts[type]).then(() => {
-        const btn = document.querySelector(`#bio-${type} .copy-btn`);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied ✓';
-        btn.style.borderColor = 'var(--gold-dim)';
-        btn.style.color = 'var(--gold)';
-        setTimeout(() => { btn.textContent = orig; btn.style.borderColor = ''; btn.style.color = ''; }, 2000);
-      });
-    }
-
-    // Press contact form
-    async function handlePressSubmit() {
-      const name    = document.getElementById('p-name').value.trim();
-      const email   = document.getElementById('p-email').value.trim();
-      const type    = document.getElementById('p-type').value;
-      const outlet  = document.getElementById('p-outlet').value.trim();
-      const message = document.getElementById('p-message').value.trim();
-      const btn     = document.getElementById('press-btn');
-      if (!name || !email || !message) { btn.textContent = 'Please fill in required fields.'; setTimeout(() => btn.textContent = 'Send Enquiry', 2000); return; }
-      btn.textContent = 'Sending…'; btn.disabled = true;
-      try {
-        const res = await fetch('https://formspree.io/f/xpqgagly', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: 'Press Enquiry — ' + (type || 'General') + ' — ' + name, name, email, enquiry_type: type || 'Not specified', outlet: outlet || 'Not provided', message })
-        });
-        if (res.ok) {
-          btn.textContent = 'Sent — we\'ll be in touch.';
-          btn.style.borderColor = 'var(--gold-dim)';
-          ['p-name','p-email','p-type','p-outlet','p-message'].forEach(id => document.getElementById(id).value = '');
-        } else { btn.textContent = 'Something went wrong — try again.'; btn.disabled = false; }
-      } catch { btn.textContent = 'Network error — try again.'; btn.disabled = false; }
-    }
-  </script>
-<script>document.querySelectorAll('.ds-year').forEach(el=>el.textContent=new Date().getFullYear());const dsMenu=document.getElementById('hamburger');if(dsMenu){dsMenu.addEventListener('click',()=>{dsMenu.setAttribute('aria-expanded',String(document.getElementById('nav-links').classList.contains('open')))});}</script><script defer src="assets/continuous-player.js?v=6"></script></body>
+</main>
+<footer class="nt">
+  <div class="nt-wrap">
+    <span>© <span id="nt-year">2026</span> Darenstefan</span>
+    <nav aria-label="Footer">
+      <a href="mailto:hello@darenstefan.com">hello@darenstefan.com</a>
+      <a href="press.html">Press</a>
+      <a href="privacy_1.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script>(()=>{
+  const bios={"short": "Darenstefan makes cinematic indie music about digital intimacy, long-distance connection and the feelings people carry but can't quite name. His debut project, LAING Act One, is out now on all major streaming platforms.", "medium": "Darenstefan is a cinematic indie artist based in Dubai, putting words to feelings people can't explain. His songs live between emotional introspection and digital connection: love lived through screens, across time zones, in messages typed and deleted.\n\nLAING Act One explores digital intimacy and long-distance love across five songs, including Typing…, Your Morning Is My Insomnia and Temporary Heaven. It is available on Spotify, Apple Music and all major platforms.", "full": "Darenstefan makes music that is cinematic and introspective, built for the 3am moments, the time-zone gaps, and the version of yourself that only exists in the reflection of a screen.\n\nLAING Act One is a five-song cinematic indie release about digital intimacy, long-distance love, and what it means to communicate across screens and time zones. Act One spans Typing…, Your Morning Is My Insomnia, Stay Strange, Love in Translation and Temporary Heaven, and is available on Spotify, Apple Music and all major platforms via DistroKid.\n\nAlongside LAING, Daren has released the singles Wildflower (His Reply), Me in the Glass, Everybody Remembers Me Differently and Unshaken, and the instrumental EP Hollow Hours. He also runs a lo-fi channel, Sehnsucht, as a fully separate creative identity.\n\nWriting with instinct and releasing with intention, Darenstefan is building a body of work that treats music not as content, but as correspondence."};
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const orig=b.textContent;
+    navigator.clipboard.writeText(bios[b.dataset.copy]).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent=orig,2000)}).catch(()=>{b.textContent='Select the text to copy';setTimeout(()=>b.textContent=orig,2500)})}));
+  const form=document.getElementById('nt-press-form');if(!form)return;const status=document.getElementById('nt-form-status'),send=form.querySelector('button');
+  form.addEventListener('submit',async ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(form));
+    if(!d.name.trim()||!d.email.trim()||!d.message.trim()){status.textContent='Add your name, email and a message, then send again.';return}
+    send.disabled=true;status.textContent='Sending…';
+    try{const res=await fetch('https://formspree.io/f/xpqgagly',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'Press Enquiry — '+(d.type||'General')+' — '+d.name,name:d.name,email:d.email,enquiry_type:d.type||'Not specified',outlet:d.outlet||'Not provided',message:d.message})});
+      if(res.ok){status.textContent='Sent. You\'ll hear back within 48 hours.';form.reset()}else{status.textContent='That didn\'t send. Try again, or email hello@darenstefan.com.'}}
+    catch(_){status.textContent='No connection. Try again, or email hello@darenstefan.com.'}
+    send.disabled=false});
+})();</script>
+<script src="assets/site.js?v=1"></script>
+<script defer src="assets/continuous-player.js?v=6"></script>
+</body>
 </html>
